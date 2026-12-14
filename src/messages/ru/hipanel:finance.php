@@ -314,6 +314,7 @@ return [
     'Is sold?' =>  'Продан?',
 
     'Fork tariff plan' => 'Ответвить тариф',
+    'Fork this tariff plan? A copy of the plan with all its prices will be made.' => 'Ответвить тариф? Будет создана копия тарифа со всеми ценами.',
 
     'Exclude with zero-sum' => 'Исключить с нулевой суммой',
     'HW' => 'Оборудование',

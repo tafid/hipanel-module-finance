@@ -41,6 +41,7 @@ use Yii;
 use yii\base\Event;
 use yii\base\Module;
 use yii\data\ArrayDataProvider;
+use yii\filters\VerbFilter;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UnprocessableEntityHttpException;
@@ -81,10 +82,17 @@ class PlanController extends CrudController
                     'templates' => 'plan.create',
                     'create-prices' => 'plan.create',
                     'delete' => 'plan.delete',
+                    // as HiAPI planFork; before '*', the first matching rule wins
+                    'fork' => 'plan.create',
                     '*' => 'plan.read',
-                    'plan-fork' => 'plan.create',
                     'export-prices' => 'plan.update',
                     'link-parent' => 'plan.update',
+                ],
+            ],
+            [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'fork' => ['post'],
                 ],
             ],
         ]);
