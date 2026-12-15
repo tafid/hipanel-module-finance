@@ -80,6 +80,14 @@ class PlanDetailMenu extends \hipanel\menus\AbstractDetailMenu
                 'label' => Yii::t('hipanel:finance', 'Fork tariff plan'),
                 'icon' => 'fa-code-fork',
                 'url' => ['@plan/fork', 'id' => $this->model->id],
+                'linkOptions' => [
+                    'data' => [
+                        'confirm' => Yii::t('hipanel:finance', 'Fork this tariff plan? A copy of the plan with all its prices will be made.'),
+                        'method' => 'POST',
+                        'pjax' => '0',
+                    ],
+                ],
+                'visible' => !$this->model->isDeleted() && Yii::$app->user->can('plan.create'),
             ],
             [
                 'label' => AjaxModalWithTemplatedButton::widget([
